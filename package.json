@@ -1,0 +1,84 @@
+{
+  "name": "cognita",
+  "version": "0.0.0",
+  "description": "AI-powered end-to-end testing agent. Explore your app, generate tests, and let an AI agent execute them in a real browser.",
+  "keywords": [
+    "testing",
+    "e2e",
+    "playwright",
+    "ai",
+    "qa",
+    "automated-testing",
+    "browser-testing",
+    "ai-agent"
+  ],
+  "license": "Elastic-2.0",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/julienvanbeveren/cognita"
+  },
+  "homepage": "https://github.com/julienvanbeveren/cognita#readme",
+  "bugs": {
+    "url": "https://github.com/julienvanbeveren/cognita/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "cognita": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check src/",
+    "lint:fix": "biome check --write src/",
+    "format": "biome format --write src/",
+    "format:check": "biome format src/",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "npm run build && changeset publish"
+  },
+  "dependencies": {
+    "@openrouter/ai-sdk-provider": "^1.4.0",
+    "ai": "^5.0.76",
+    "playwright": "^1.57.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "^0.5.0",
+    "@changesets/cli": "^2.27.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^20.4.6",
+    "@biomejs/biome": "^2.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
