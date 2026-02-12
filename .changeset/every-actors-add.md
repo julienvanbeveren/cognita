@@ -1,5 +1,0 @@
----
-"cognita": patch
----
-
-Project Init
